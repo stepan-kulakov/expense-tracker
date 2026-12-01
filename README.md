@@ -10,6 +10,7 @@ A command-line expense tracker written in Python. Expenses are stored in a local
 - Delete an expense by its ID
 - Money is stored in cents as integers, so there are no rounding errors
 - Input is validated: amount, date, month and category length
+- Export all expenses to a CSV file
 
 ## Requirements
 
@@ -35,6 +36,7 @@ python expenses.py list
 python expenses.py list -m 2026-12
 python expenses.py summary
 python expenses.py delete 2
+python expenses.py export
 ```
 
 ### Commands
@@ -45,6 +47,7 @@ python expenses.py delete 2
 | `list` | Show expenses. Option: `-m` month (YYYY-MM) |
 | `summary` | Show totals by category. Option: `-m` month (YYYY-MM) |
 | `delete ID` | Delete an expense by the ID shown in `list` |
+| `export` | Save all expenses to `expenses.csv` |
 
 ## Example
 

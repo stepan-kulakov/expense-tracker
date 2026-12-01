@@ -1,5 +1,6 @@
 import argparse
 import sqlite3
+import csv
 from contextlib import closing
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
@@ -7,6 +8,7 @@ from pathlib import Path
 from typing import Optional
 
 DB_PATH = Path(__file__).with_name("expenses.db")
+CSV_PATH = Path(__file__).with_name("expenses.csv")
 MAX_AMOUNT = Decimal("1000000")
 MAX_NOTE_LENGTH = 200
 MAX_CATEGORY_LENGTH = 30
@@ -72,6 +74,22 @@ def delete_expense(expense_id: int) -> bool:
     with closing(get_connection()) as connection, connection:
         cursor = connection.execute("DELETE FROM expenses WHERE id = ?", (expense_id,))
         return cursor.rowcount > 0
+
+
+def export_expenses(path: Path) -> int:
+    rows = list_expenses(None)
+    with open(path, "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["id", "date", "category", "amount", "note"])
+        for row in rows:
+            writer.writerow([
+                row["id"],
+                row["spent_on"],
+                row["category"],
+                format_money(row["amount_cents"]),
+                row["note"],
+            ])
+    return len(rows)
 
 
 def parse_amount(text: str) -> int:
@@ -170,6 +188,8 @@ def main() -> None:
     delete = subparsers.add_parser("delete", help="Delete an expense by ID")
     delete.add_argument("id", type=int, help="ID shown by the list command")
 
+    subparsers.add_parser("export", help="Export all expenses to expenses.csv")
+
     args = parser.parse_args()
     init_db()
 
@@ -183,6 +203,9 @@ def main() -> None:
         print_expenses(list_expenses(args.month))
     elif args.command == "summary":
         print_summary(summarize(args.month))
+    elif args.command == "export":
+        count = export_expenses(CSV_PATH)
+        print(f"Exported {count} expenses to {CSV_PATH}")
     else:
         if delete_expense(args.id):
             print(f"Deleted expense {args.id}.")
