@@ -40,7 +40,10 @@ def add_expense(amount_cents: int, category: str, spent_on: str, note: str) -> i
             "VALUES (?, ?, ?, ?)",
             (spent_on, category, amount_cents, note),
         )
-        return int(cursor.lastrowid)
+        expense_id = cursor.lastrowid
+        if expense_id is None:
+            raise RuntimeError("The database did not return an ID for the new expense")
+        return expense_id
 
 
 def list_expenses(month: Optional[str]) -> list[sqlite3.Row]:
