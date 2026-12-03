@@ -73,12 +73,23 @@ Total: 66.40
 3. SQL queries use `?` placeholders, so user input is never inserted into SQL text directly.
 4. `summary` uses `GROUP BY` and `SUM` to add up expenses by category.
 
+## Tests
+
+The project has automated tests written with `pytest`. They cover amount, date and category validation, money formatting, database operations (add, list, summary, delete) and CSV export. Every test runs on a temporary database, so your real data is never touched.
+
+```
+pip install -r requirements-dev.txt
+pytest
+```
+
 ## Project structure
 
 | File | Purpose |
 |---|---|
 | `expenses.py` | The whole program: database, validation, commands |
 | `.gitignore` | Keeps `expenses.db` and `__pycache__/` out of Git |
+| `tests/test_expenses.py` | Automated tests |
+| `requirements-dev.txt` | Test dependencies |
 
 ## What I learned
 
