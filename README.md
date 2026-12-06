@@ -1,5 +1,7 @@
 # expense-tracker
 
+![Tests](https://github.com/stepan-kulakov/expense-tracker/actions/workflows/tests.yml/badge.svg)
+
 A command-line expense tracker written in Python. Expenses are stored in a local SQLite database. You can add expenses, list them, see totals by category and delete them. It uses only the standard library.
 
 ## Features
